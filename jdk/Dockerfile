@@ -1,4 +1,4 @@
-FROM kernel528/alpine:3.24.4_1
+FROM kernel528/alpine:3.25.1_1
 
 # Set to root user to install packages
 USER root
@@ -53,6 +53,8 @@ RUN set -eux; \
     apk add --no-cache --virtual .fetch-deps gnupg; \
     wget -O /tmp/openjdk.tar.gz ${BINARY_URL}; \
     wget -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig; \
+    # Bound descriptor cleanup time on hosts with a very high open-file limit.
+    ulimit -n 65536; \
     export GNUPGHOME="$(mktemp -d)"; \
     # gpg: key 843C48A565F8F04B: "Adoptium GPG Key (DEB/RPM Signing Key) <temurin-dev@eclipse.org>" imported
     ADOPTIUM_KEY_FINGERPRINT='3B04D753C9050D9A5D343F39843C48A565F8F04B'; \
