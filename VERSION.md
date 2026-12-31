@@ -25,3 +25,4 @@ Notes:
 - v25.0.4.1-1_3.24.3_1: Updated to Temurin 25.0.4.1+1 on kernel528/alpine:3.24.3_1.
 - v25.0.4.1-1_3.24.3_3: Refreshed JDK and JRE base images to kernel528/alpine:3.24.3_3.
 - v25.0.4.1-1_3.24.4_1: Refreshed JDK and JRE base images to kernel528/alpine:3.24.4_1.
+- v25.0.4.1-1_3.25.1_1: Refresh JDK and JRE base images to kernel528/alpine:3.25.1_1.
